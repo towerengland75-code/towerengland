@@ -5,8 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
+<meta name="description" content="TowerEngland AI - Your intelligent digital workspace.">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>TowerEngland AI</title>
+<title>TowerEngland AI | Intelligence Workspace</title>
 
 <style>
 :root {
@@ -14,11 +15,14 @@
   --panel:#101827;
   --panel2:#151f30;
   --gold:#d5b46a;
+  --gold2:#f0d99e;
   --text:#f4f3ef;
   --muted:#9ba6b8;
   --border:#263247;
+  --green:#8bd5a1;
 }
 * {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
   margin:0;
   background:var(--bg);
@@ -36,7 +40,7 @@ button {cursor:pointer}
   flex-shrink:0;
 }
 .logo {
-  font-size:23px;
+  font-size:21px;
   font-weight:800;
   letter-spacing:1px;
   margin:5px 8px 35px;
@@ -44,7 +48,7 @@ button {cursor:pointer}
 .logo span {color:var(--gold)}
 .nav-label {
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
   letter-spacing:2px;
   margin:25px 10px 10px;
 }
@@ -66,36 +70,36 @@ button {cursor:pointer}
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:15px;
-  margin-bottom:45px;
+  gap:12px;
+  margin-bottom:38px;
 }
-.topbar small {color:var(--muted)}
+.topbar small {color:var(--muted);letter-spacing:1px}
 .status {
-  color:#9dd7ad;
-  font-size:12px;
+  color:var(--green);
+  font-size:11px;
   border:1px solid #315640;
-  padding:7px 12px;
+  padding:8px 12px;
   border-radius:20px;
 }
-.hero {max-width:850px;margin:0 auto 38px}
+.hero {max-width:950px;margin:0 auto 38px}
 .eyebrow {
   color:var(--gold);
-  font-size:12px;
+  font-size:11px;
   letter-spacing:3px;
   text-transform:uppercase;
 }
-h1 {font-size:clamp(32px,5vw,52px);margin:12px 0}
+h1 {font-size:clamp(32px,5vw,50px);margin:12px 0}
 .subtitle {color:var(--muted);line-height:1.7}
-.chatbox {
-  margin-top:28px;
+.panel {
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:17px;
-  padding:15px;
+  border-radius:16px;
+  padding:19px;
 }
+.chatbox {margin-top:25px}
 #messages {
-  min-height:95px;
-  max-height:300px;
+  min-height:100px;
+  max-height:320px;
   overflow:auto;
   padding:5px;
 }
@@ -103,37 +107,38 @@ h1 {font-size:clamp(32px,5vw,52px);margin:12px 0}
   padding:12px 14px;
   border-radius:12px;
   margin:8px 0;
-  line-height:1.5;
+  line-height:1.55;
   font-size:14px;
   max-width:90%;
   white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 .bot {background:var(--panel2);color:#e9edf4}
-.user {
-  background:#27344a;
-  margin-left:auto;
-  color:white;
-}
+.user {background:#27344a;margin-left:auto;color:white}
 .composer {display:flex;gap:10px;margin-top:12px}
-.composer input {
+.composer input,.task-input {
   min-width:0;
   flex:1;
   background:#080e19;
   border:1px solid var(--border);
   color:white;
-  padding:15px;
+  padding:14px;
   border-radius:10px;
   outline:none;
 }
-.send {
+.composer input:focus,.task-input:focus {
+  border-color:var(--gold);
+}
+.primary {
   background:var(--gold);
   color:#111;
   border:0;
   border-radius:10px;
-  padding:0 20px;
+  padding:12px 18px;
   font-weight:bold;
 }
-.section {margin:45px 0}
+.primary:hover {background:var(--gold2)}
+.section {margin:48px 0}
 .section-title {
   display:flex;
   justify-content:space-between;
@@ -143,6 +148,63 @@ h1 {font-size:clamp(32px,5vw,52px);margin:12px 0}
 }
 .section-title h2 {font-size:21px;margin:0}
 .section-title span {font-size:12px;color:var(--muted)}
+.agent-panel {
+  background:linear-gradient(135deg,#172238,#101827);
+  border:1px solid #55482e;
+  padding:23px;
+  border-radius:16px;
+}
+.agent-panel p {color:var(--muted);line-height:1.6}
+.task-form {display:flex;gap:10px;margin-top:18px}
+.task-input {width:100%}
+.plan-area {margin-top:20px}
+.plan-heading {font-size:16px;margin:0 0 8px}
+.plan-note {font-size:12px;color:var(--muted)}
+.progress-track {
+  height:8px;
+  background:#263247;
+  border-radius:20px;
+  overflow:hidden;
+  margin:13px 0;
+}
+.progress-fill {
+  width:0%;
+  height:100%;
+  background:var(--gold);
+  transition:width .25s;
+}
+.task-list {list-style:none;padding:0;margin:15px 0}
+.task-step {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:9px 0;
+  background:#101827;
+  font-size:14px;
+  line-height:1.5;
+}
+.task-step input {
+  accent-color:var(--gold);
+  width:17px;
+  height:17px;
+  flex-shrink:0;
+  margin-top:1px;
+}
+.task-step.done span {
+  color:var(--muted);
+  text-decoration:line-through;
+}
+.task-actions {display:flex;gap:10px;flex-wrap:wrap}
+.secondary {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid #75613b;
+  border-radius:8px;
+  padding:10px 13px;
+}
 .grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -156,10 +218,7 @@ h1 {font-size:clamp(32px,5vw,52px);margin:12px 0}
   min-width:0;
   transition:.2s;
 }
-.card:hover {
-  border-color:var(--gold);
-  transform:translateY(-2px);
-}
+.card:hover {border-color:var(--gold);transform:translateY(-2px)}
 .card-icon {font-size:27px}
 .card h3 {font-size:16px;margin:14px 0 8px}
 .card p {font-size:13px;color:var(--muted);line-height:1.6}
@@ -171,19 +230,11 @@ h1 {font-size:clamp(32px,5vw,52px);margin:12px 0}
   border-radius:8px;
   padding:9px 12px;
 }
-.agent-panel {
-  background:linear-gradient(135deg,#172238,#101827);
-  border:1px solid #4a3f2a;
-  padding:22px;
-  border-radius:15px;
-}
-.agent-panel p {color:var(--muted);line-height:1.6}
-.agent-panel button {
-  background:var(--gold);
-  border:0;
-  padding:11px 16px;
-  border-radius:8px;
-  font-weight:bold;
+.info {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
 }
 footer {
   border-top:1px solid var(--border);
@@ -192,6 +243,7 @@ footer {
   color:var(--muted);
   font-size:12px;
 }
+.hidden {display:none!important}
 @media(max-width:850px) {
   .sidebar {width:190px}
   .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -209,14 +261,17 @@ footer {
   .nav-links {display:flex;overflow-x:auto;gap:5px}
   .nav-item {white-space:nowrap;padding:10px}
   .main {padding:22px 16px 40px}
-  .topbar {margin-bottom:35px}
+  .topbar {margin-bottom:30px}
   .grid {grid-template-columns:1fr 1fr;gap:10px}
   .card {padding:14px}
   .card h3 {font-size:14px}
   .card p {font-size:12px}
+  .task-form {flex-direction:column}
+  .task-form button {width:100%}
 }
 @media(max-width:360px) {
   .grid {grid-template-columns:1fr}
+  .composer {flex-direction:column}
 }
 </style>
 </head>
@@ -231,11 +286,11 @@ footer {
   <div class="nav-links">
     <a class="nav-item active" href="#home">⌂ Home</a>
     <a class="nav-item" href="#chat">▣ AI Chat</a>
-    <a class="nav-item" href="#agents">✦ AI Agents</a>
+    <a class="nav-item" href="#agents">✦ Control Centre</a>
     <a class="nav-item" href="#studios">◈ Studios</a>
   </div>
 
-  <div class="nav-label">YOUR TOOLS</div>
+  <div class="nav-label">CREATIVE TOOLS</div>
   <a class="nav-item" href="#studios">🎨 Image Studio</a>
   <a class="nav-item" href="#studios">🎬 Video Studio</a>
   <a class="nav-item" href="#studios">🎙 Voice Studio</a>
@@ -246,7 +301,7 @@ footer {
 
   <div class="topbar">
     <small>YOUR PERSONAL AI WORKSPACE</small>
-    <div class="status">● Prototype</div>
+    <div class="status">● PROTOTYPE MODE</div>
   </div>
 
   <section class="hero" id="chat">
@@ -257,38 +312,67 @@ footer {
       research and intelligent workflows.
     </p>
 
-    <div class="chatbox">
-      <div id="messages">
+    <div class="panel chatbox">
+      <div id="messages" aria-live="polite">
         <div class="message bot">
-          Welcome to TowerEngland AI. I'm your workspace assistant prototype.
-          Try entering a task below.
+Welcome to TowerEngland AI.
+
+I'm your workspace prototype. Describe an idea, ask for help or prepare a task.
+
+Real AI services are not connected yet.
         </div>
       </div>
 
       <form class="composer" id="chatForm">
         <input id="userInput" type="text"
-          placeholder="Ask anything or describe a task..."
+          placeholder="Ask something or describe a task..."
           autocomplete="off" required>
-        <button class="send" type="submit">Send</button>
+        <button class="primary" type="submit">Send</button>
       </form>
     </div>
   </section>
 
   <section class="section" id="agents">
     <div class="section-title">
-      <h2>AI Agent Workspace</h2>
-      <span>Task management</span>
+      <h2>AI Control Centre</h2>
+      <span>Task planning workspace</span>
     </div>
 
     <div class="agent-panel">
       <div class="eyebrow">YOUR AI AGENT</div>
       <h2>Turn ideas into workflows.</h2>
       <p>
-        Describe a goal, plan the steps and prepare a workflow.
-        External AI connections will be added in a later phase.
+        Describe a goal. The prototype will organise it into
+        manageable steps and let you track your progress.
       </p>
-      <button onclick="startAgent()">Start a task</button>
-      <p id="agentResult"></p>
+
+      <form class="task-form" id="taskForm">
+        <input class="task-input" id="taskInput"
+          type="text" maxlength="300"
+          placeholder="Example: Build a business website..."
+          required>
+        <button class="primary" type="submit">Create plan</button>
+      </form>
+
+      <div id="planArea" class="plan-area hidden">
+        <h3 class="plan-heading" id="planTitle"></h3>
+        <p class="plan-note" id="planNote">
+          Prototype-generated checklist. No external task has been executed.
+        </p>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="plan-note" id="progressText">0% completed</p>
+
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="task-actions">
+          <button class="secondary" type="button" onclick="resetPlan()">
+            Clear plan
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -303,42 +387,42 @@ footer {
         <div class="card-icon">🎨</div>
         <h3>Image Studio</h3>
         <p>Plan image creation and editing projects.</p>
-        <button onclick="chooseTool('Image Studio')">Explore</button>
+        <button onclick="chooseTool('Image Studio')">Open studio</button>
       </div>
 
       <div class="card">
         <div class="card-icon">🎬</div>
         <h3>Video Studio</h3>
         <p>Plan videos, scenes and creative concepts.</p>
-        <button onclick="chooseTool('Video Studio')">Explore</button>
+        <button onclick="chooseTool('Video Studio')">Open studio</button>
       </div>
 
       <div class="card">
         <div class="card-icon">🎙</div>
         <h3>Voice Studio</h3>
         <p>Prepare narration and voice projects.</p>
-        <button onclick="chooseTool('Voice Studio')">Explore</button>
+        <button onclick="chooseTool('Voice Studio')">Open studio</button>
       </div>
 
       <div class="card">
         <div class="card-icon">✍️</div>
         <h3>Writing Studio</h3>
-        <p>Draft articles, captions and documents.</p>
-        <button onclick="chooseTool('Writing Studio')">Explore</button>
+        <p>Prepare articles, captions and documents.</p>
+        <button onclick="chooseTool('Writing Studio')">Open studio</button>
       </div>
 
       <div class="card">
         <div class="card-icon">📚</div>
         <h3>Study Assistant</h3>
         <p>Organise learning and revision tasks.</p>
-        <button onclick="chooseTool('Study Assistant')">Explore</button>
+        <button onclick="chooseTool('Study Assistant')">Open studio</button>
       </div>
 
       <div class="card">
         <div class="card-icon">🔎</div>
         <h3>Research Studio</h3>
         <p>Organise research and information tasks.</p>
-        <button onclick="chooseTool('Research Studio')">Explore</button>
+        <button onclick="chooseTool('Research Studio')">Open studio</button>
       </div>
     </div>
   </section>
@@ -346,7 +430,12 @@ footer {
   <footer>
     <div class="logo">TOWERENGLAND<span> AI</span></div>
     An independent AI workspace project.
-    <p>Built step by step.</p>
+    <p>Building intelligence, one step at a time.</p>
+    <p class="info">
+      Prototype notice: Chat and planning features currently use
+      local demonstration logic. External AI and execution services
+      have not been connected.
+    </p>
   </footer>
 
 </main>
@@ -367,6 +456,7 @@ function addMessage(text, type) {
 
 form.addEventListener("submit", function(event) {
   event.preventDefault();
+
   const task = input.value.trim();
   if (!task) return;
 
@@ -374,18 +464,153 @@ form.addEventListener("submit", function(event) {
   input.value = "";
 
   addMessage(
-    "Your request has been received. This is currently the TowerEngland prototype: an AI model and task-execution services still need to be connected before I can perform the task. Your next development phase will connect the AI brain.",
+    "Your request has been received. This prototype can organise basic tasks, but it is not connected to a real AI model yet. Use the AI Control Centre to create a task checklist.",
     "bot"
   );
 });
 
-function startAgent() {
-  document.getElementById("agentResult").textContent =
-    "Agent workspace is ready for its next phase: connecting an AI model, planning engine and approved tools.";
+const taskForm = document.getElementById("taskForm");
+const taskInput = document.getElementById("taskInput");
+const planArea = document.getElementById("planArea");
+const taskList = document.getElementById("taskList");
+
+function makePlan(goal) {
+  const lower = goal.toLowerCase();
+
+  if (lower.includes("website") || lower.includes("app") ||
+      lower.includes("software") || lower.includes("platform")) {
+    return [
+      "Define the purpose and target users.",
+      "List the essential features.",
+      "Design the user interface.",
+      "Build the frontend.",
+      "Plan the backend and data storage.",
+      "Connect and test required services.",
+      "Test security and usability.",
+      "Prepare the product for launch."
+    ];
+  }
+
+  if (lower.includes("business") || lower.includes("startup") ||
+      lower.includes("company")) {
+    return [
+      "Define the problem your business solves.",
+      "Identify your target customers.",
+      "Research existing competitors.",
+      "Design your product or service.",
+      "Estimate costs and resources.",
+      "Create a basic business model.",
+      "Test the idea with potential customers.",
+      "Review results and improve the plan."
+    ];
+  }
+
+  if (lower.includes("research") || lower.includes("study") ||
+      lower.includes("learn") || lower.includes("exam")) {
+    return [
+      "Define the learning or research objective.",
+      "List the topics to cover.",
+      "Find reliable learning materials.",
+      "Organise a realistic schedule.",
+      "Work through the first topic.",
+      "Review and practise what you learned.",
+      "Identify gaps in your understanding.",
+      "Evaluate your progress."
+    ];
+  }
+
+  if (lower.includes("video") || lower.includes("reel") ||
+      lower.includes("content") || lower.includes("image")) {
+    return [
+      "Define the content idea and audience.",
+      "Choose the format and style.",
+      "Prepare the script or creative brief.",
+      "Plan the visuals and assets.",
+      "Create a first draft.",
+      "Review and improve the result.",
+      "Prepare the final version.",
+      "Plan publication and feedback."
+    ];
+  }
+
+  return [
+    "Clarify the goal and expected result.",
+    "Identify the resources you need.",
+    "Break the work into smaller tasks.",
+    "Decide which task to do first.",
+    "Complete the first task.",
+    "Review your progress.",
+    "Resolve any remaining problems.",
+    "Evaluate the final result."
+  ];
+}
+
+taskForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const goal = taskInput.value.trim();
+  if (!goal) return;
+
+  document.getElementById("planTitle").textContent =
+    "Project: " + goal;
+
+  document.getElementById("planNote").textContent =
+    "Prototype-generated checklist. No external task has been executed.";
+
+  const steps = makePlan(goal);
+  taskList.replaceChildren();
+
+  steps.forEach(function(step) {
+    const li = document.createElement("li");
+    li.className = "task-step";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.setAttribute("aria-label", "Mark task complete");
+
+    const label = document.createElement("span");
+    label.textContent = step;
+
+    checkbox.addEventListener("change", function() {
+      li.classList.toggle("done", checkbox.checked);
+      updateProgress();
+    });
+
+    li.appendChild(checkbox);
+    li.appendChild(label);
+    taskList.appendChild(li);
+  });
+
+  planArea.classList.remove("hidden");
+  updateProgress();
+  planArea.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+function updateProgress() {
+  const boxes = taskList.querySelectorAll("input[type=checkbox]");
+  const total = boxes.length;
+  const done = taskList.querySelectorAll(
+    "input[type=checkbox]:checked"
+  ).length;
+
+  const percentage = total ? Math.round(done / total * 100) : 0;
+
+  document.getElementById("progressFill").style.width =
+    percentage + "%";
+
+  document.getElementById("progressText").textContent =
+    done + " of " + total + " tasks completed — " +
+    percentage + "%";
+}
+
+function resetPlan() {
+  taskList.replaceChildren();
+  taskInput.value = "";
+  planArea.classList.add("hidden");
 }
 
 function chooseTool(name) {
-  input.value = "Help me with a " + name + " task.";
+  input.value = "Help me plan a " + name + " project.";
   document.getElementById("chat").scrollIntoView({behavior:"smooth"});
   input.focus();
 }
