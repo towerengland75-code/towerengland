@@ -1,166 +1,403 @@
 
 <!DOCTYPE html>
 <html lang="en">
-  
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#080b14">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TowerEngland">
-  
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080e1c">
+<meta name="theme-color" content="#080b14">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>TowerEngland AI</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080e1c;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #26334a}
-.logo{font-size:23px;font-weight:bold}
-.logo span,h1 span{color:#5596ff}
-nav a{color:#cbd5e1;text-decoration:none;margin-left:18px}
-main{max-width:1050px;margin:auto;padding:45px 20px}
-.hero{text-align:center;padding:30px 0}
-.tag{color:#65a2ff;letter-spacing:2px;font-size:12px}
-h1{font-size:clamp(38px,8vw,62px);margin:18px 0}
-.subtitle{color:#a9b7cd;line-height:1.7}
-.search{max-width:580px;margin:25px auto;display:flex;background:#14223a;border:1px solid #304563;border-radius:12px;padding:5px}
-input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:14px;font-size:15px}
-button{cursor:pointer}
-.search button{background:#438bff;color:white;border:0;border-radius:8px;padding:0 18px}
-h2{margin:35px 0 18px}
-.categories{display:flex;gap:9px;flex-wrap:wrap}
-.filter{background:#14233d;color:#dbeafe;border:1px solid #304563;border-radius:25px;padding:10px 15px}
-.filter.active{background:#2868c9}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.tool{background:#111d31;border:1px solid #263954;border-radius:14px;padding:20px}
-.tool:hover{border-color:#5596ff}
-.tool-icon{font-size:28px}
-.tool p{color:#a9b7cd;font-size:14px;line-height:1.5}
-.status{color:#51d5a1;font-size:12px}
-footer{text-align:center;padding:30px;color:#8292aa;border-top:1px solid #26334a}
-@media(max-width:500px){header{padding:17px 5%}nav a{margin-left:9px;font-size:13px}}
+:root {
+  --bg:#080b14;
+  --panel:#101827;
+  --panel2:#151f30;
+  --gold:#d5b46a;
+  --text:#f4f3ef;
+  --muted:#9ba6b8;
+  --border:#263247;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  background:#0c1220;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  flex-shrink:0;
+}
+.logo {
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin:5px 8px 35px;
+}
+.logo span {color:var(--gold)}
+.nav-label {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  margin:25px 10px 10px;
+}
+.nav-item {
+  display:block;
+  padding:13px;
+  color:#c8d0dd;
+  text-decoration:none;
+  border-radius:9px;
+  margin:5px 0;
+  font-size:14px;
+}
+.nav-item:hover,.nav-item.active {
+  background:var(--panel2);
+  color:var(--gold);
+}
+.main {flex:1;min-width:0;padding:28px 4% 50px}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:45px;
+}
+.topbar small {color:var(--muted)}
+.status {
+  color:#9dd7ad;
+  font-size:12px;
+  border:1px solid #315640;
+  padding:7px 12px;
+  border-radius:20px;
+}
+.hero {max-width:850px;margin:0 auto 38px}
+.eyebrow {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+h1 {font-size:clamp(32px,5vw,52px);margin:12px 0}
+.subtitle {color:var(--muted);line-height:1.7}
+.chatbox {
+  margin-top:28px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:15px;
+}
+#messages {
+  min-height:95px;
+  max-height:300px;
+  overflow:auto;
+  padding:5px;
+}
+.message {
+  padding:12px 14px;
+  border-radius:12px;
+  margin:8px 0;
+  line-height:1.5;
+  font-size:14px;
+  max-width:90%;
+  white-space:pre-wrap;
+}
+.bot {background:var(--panel2);color:#e9edf4}
+.user {
+  background:#27344a;
+  margin-left:auto;
+  color:white;
+}
+.composer {display:flex;gap:10px;margin-top:12px}
+.composer input {
+  min-width:0;
+  flex:1;
+  background:#080e19;
+  border:1px solid var(--border);
+  color:white;
+  padding:15px;
+  border-radius:10px;
+  outline:none;
+}
+.send {
+  background:var(--gold);
+  color:#111;
+  border:0;
+  border-radius:10px;
+  padding:0 20px;
+  font-weight:bold;
+}
+.section {margin:45px 0}
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:17px;
+}
+.section-title h2 {font-size:21px;margin:0}
+.section-title span {font-size:12px;color:var(--muted)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  min-width:0;
+  transition:.2s;
+}
+.card:hover {
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+.card-icon {font-size:27px}
+.card h3 {font-size:16px;margin:14px 0 8px}
+.card p {font-size:13px;color:var(--muted);line-height:1.6}
+.card button {
+  margin-top:8px;
+  background:transparent;
+  color:var(--gold);
+  border:1px solid #75613b;
+  border-radius:8px;
+  padding:9px 12px;
+}
+.agent-panel {
+  background:linear-gradient(135deg,#172238,#101827);
+  border:1px solid #4a3f2a;
+  padding:22px;
+  border-radius:15px;
+}
+.agent-panel p {color:var(--muted);line-height:1.6}
+.agent-panel button {
+  background:var(--gold);
+  border:0;
+  padding:11px 16px;
+  border-radius:8px;
+  font-weight:bold;
+}
+footer {
+  border-top:1px solid var(--border);
+  padding-top:25px;
+  margin-top:55px;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(max-width:850px) {
+  .sidebar {width:190px}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+  .layout {display:block}
+  .sidebar {
+    width:100%;
+    padding:14px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+  }
+  .logo {margin:5px 5px 12px}
+  .nav-label {display:none}
+  .nav-links {display:flex;overflow-x:auto;gap:5px}
+  .nav-item {white-space:nowrap;padding:10px}
+  .main {padding:22px 16px 40px}
+  .topbar {margin-bottom:35px}
+  .grid {grid-template-columns:1fr 1fr;gap:10px}
+  .card {padding:14px}
+  .card h3 {font-size:14px}
+  .card p {font-size:12px}
+}
+@media(max-width:360px) {
+  .grid {grid-template-columns:1fr}
+}
 </style>
 </head>
- 
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">TOWERENGLAND<span> AI</span></div>
+
+  <div class="nav-label">WORKSPACE</div>
+  <div class="nav-links">
+    <a class="nav-item active" href="#home">⌂ Home</a>
+    <a class="nav-item" href="#chat">▣ AI Chat</a>
+    <a class="nav-item" href="#agents">✦ AI Agents</a>
+    <a class="nav-item" href="#studios">◈ Studios</a>
+  </div>
+
+  <div class="nav-label">YOUR TOOLS</div>
+  <a class="nav-item" href="#studios">🎨 Image Studio</a>
+  <a class="nav-item" href="#studios">🎬 Video Studio</a>
+  <a class="nav-item" href="#studios">🎙 Voice Studio</a>
+  <a class="nav-item" href="#studios">✍ Writing Studio</a>
+</aside>
+
+<main class="main" id="home">
+
+  <div class="topbar">
+    <small>YOUR PERSONAL AI WORKSPACE</small>
+    <div class="status">● Prototype</div>
+  </div>
+
+  <section class="hero" id="chat">
+    <div class="eyebrow">THE INTELLIGENCE WORKSPACE</div>
+    <h1>What can we create today?</h1>
+    <p class="subtitle">
+      One workspace for conversations, creative projects,
+      research and intelligent workflows.
+    </p>
+
+    <div class="chatbox">
+      <div id="messages">
+        <div class="message bot">
+          Welcome to TowerEngland AI. I'm your workspace assistant prototype.
+          Try entering a task below.
+        </div>
+      </div>
+
+      <form class="composer" id="chatForm">
+        <input id="userInput" type="text"
+          placeholder="Ask anything or describe a task..."
+          autocomplete="off" required>
+        <button class="send" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="agents">
+    <div class="section-title">
+      <h2>AI Agent Workspace</h2>
+      <span>Task management</span>
+    </div>
+
+    <div class="agent-panel">
+      <div class="eyebrow">YOUR AI AGENT</div>
+      <h2>Turn ideas into workflows.</h2>
+      <p>
+        Describe a goal, plan the steps and prepare a workflow.
+        External AI connections will be added in a later phase.
+      </p>
+      <button onclick="startAgent()">Start a task</button>
+      <p id="agentResult"></p>
+    </div>
+  </section>
+
+  <section class="section" id="studios">
+    <div class="section-title">
+      <h2>Creative Studios</h2>
+      <span>Explore capabilities</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Image Studio</h3>
+        <p>Plan image creation and editing projects.</p>
+        <button onclick="chooseTool('Image Studio')">Explore</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <h3>Video Studio</h3>
+        <p>Plan videos, scenes and creative concepts.</p>
+        <button onclick="chooseTool('Video Studio')">Explore</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎙</div>
+        <h3>Voice Studio</h3>
+        <p>Prepare narration and voice projects.</p>
+        <button onclick="chooseTool('Voice Studio')">Explore</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">✍️</div>
+        <h3>Writing Studio</h3>
+        <p>Draft articles, captions and documents.</p>
+        <button onclick="chooseTool('Writing Studio')">Explore</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <h3>Study Assistant</h3>
+        <p>Organise learning and revision tasks.</p>
+        <button onclick="chooseTool('Study Assistant')">Explore</button>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔎</div>
+        <h3>Research Studio</h3>
+        <p>Organise research and information tasks.</p>
+        <button onclick="chooseTool('Research Studio')">Explore</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">TOWERENGLAND<span> AI</span></div>
+    An independent AI workspace project.
+    <p>Built step by step.</p>
+  </footer>
+
+</main>
+</div>
+
 <script>
+const form = document.getElementById("chatForm");
+const input = document.getElementById("userInput");
+const messages = document.getElementById("messages");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  messages.appendChild(message);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const task = input.value.trim();
+  if (!task) return;
+
+  addMessage(task, "user");
+  input.value = "";
+
+  addMessage(
+    "Your request has been received. This is currently the TowerEngland prototype: an AI model and task-execution services still need to be connected before I can perform the task. Your next development phase will connect the AI brain.",
+    "bot"
+  );
+});
+
+function startAgent() {
+  document.getElementById("agentResult").textContent =
+    "Agent workspace is ready for its next phase: connecting an AI model, planning engine and approved tools.";
+}
+
+function chooseTool(name) {
+  input.value = "Help me with a " + name + " task.";
+  document.getElementById("chat").scrollIntoView({behavior:"smooth"});
+  input.focus();
+}
+
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
+  window.addEventListener("load", function() {
     navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("TowerEngland offline support enabled"))
-      .catch(error => console.error("Service worker error:", error));
+      .catch(function(error) {
+        console.log("Service worker registration failed:", error);
+      });
   });
 }
-</script>
-</body>
-  
-<body>
-<header>
-<div class="logo">TowerEngland<span> AI</span></div>
-<nav><a href="#explore">Explore</a><a href="#about">About</a></nav>
-</header>
-<main>
-<section class="hero">
-<div class="tag">YOUR AI DISCOVERY PLATFORM</div>
-<h1>Discover more.<br><span>Create anything.</span></h1>
-<p class="subtitle">Explore useful AI tools for creativity, productivity and learning.<br>Everything in one destination.</p>
-<div class="search">
-<input id="search" placeholder="Search AI tools..." aria-label="Search AI tools">
-<button id="searchBtn">Search</button>
-</div>
-</section>
-<section id="explore">
-<h2>Explore categories</h2>
-<div class="categories">
-<button class="filter active" data-category="All">All tools</button>
-<button class="filter" data-category="Images">Images</button>
-<button class="filter" data-category="Videos">Videos</button>
-<button class="filter" data-category="Voice">Voice</button>
-<button class="filter" data-category="Writing">Writing</button>
-<button class="filter" data-category="Study">Study</button>
-</div>
-<h2>Discover AI tools</h2>
-
-<div class="tools" id="tools">
-
-<article class="tool" data-category="Images">
-<div class="tool-icon">🎨</div>
-<h3>AI Image Tools</h3>
-<p>Discover AI image creation and editing tools.</p>
-<span class="status">Open Source</span>
-</article>
-
-<article class="tool" data-category="Videos">
-<div class="tool-icon">🎬</div>
-<h3>AI Video Tools</h3>
-<p>Explore AI video generation and animation.</p>
-<span class="status">Open Source</span>
-</article>
-
-<article class="tool" data-category="Voice">
-<div class="tool-icon">🎙️</div>
-<h3>AI Voice Tools</h3>
-<p>Discover text-to-speech software.</p>
-<span class="status">Open Source</span>
-</article>
-
-<article class="tool" data-category="Videos">
-<div class="tool-icon">🎤</div>
-<h3>AI Lip Sync Tools</h3>
-<p>Explore talking-photo and lip-sync software.</p>
-<span class="status">Open Source</span>
-</article>
-
-<article class="tool" data-category="Writing">
-<div class="tool-icon">✍️</div>
-<h3>AI Writing Tools</h3>
-<p>Explore free and open-source writing tools.</p>
-<span class="status">Open Source</span>
-</article>
-
-<article class="tool" data-category="Study">
-<div class="tool-icon">📚</div>
-<h3>AI Study Tools</h3>
-<p>Discover tools for learning and revision.</p>
-<span class="status">Open Source</span>
-</article>
-
-</div>
-
-</div>
-</div>
-<p id="empty" hidden>No matching tools found.</p>
-</section>
-<section id="about">
-<h2>About TowerEngland AI</h2>
-<p class="subtitle">Our mission is to make discovering useful AI tools simpler and more accessible to everyone.</p>
-</section>
-</main>
-<footer>© 2026 TowerEngland AI. Built for everyone.</footer>
-<script>
-let category="All";
-const cards=[...document.querySelectorAll(".tool")];
-const search=document.getElementById("search");
-function filter(){
-let count=0;
-cards.forEach(card=>{
-let show=(category==="All"||card.dataset.category===category)&&card.innerText.toLowerCase().includes(search.value.toLowerCase());
-card.hidden=!show;
-if(show)count++;
-});
-document.getElementById("empty").hidden=count>0;
-}
-document.querySelectorAll(".filter").forEach(btn=>{
-btn.addEventListener("click",()=>{
-document.querySelector(".filter.active").classList.remove("active");
-btn.classList.add("active");
-category=btn.dataset.category;
-filter();
-});
-});
-search.addEventListener("input",filter);
-document.getElementById("searchBtn").addEventListener("click",filter);
 </script>
 </body>
 </html>
