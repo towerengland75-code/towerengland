@@ -1,0 +1,19 @@
+
+{
+  "name": "TowerEngland AI",
+  "short_name": "TowerEngland",
+  "description": "Discover and explore AI tools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080b14",
+  "theme_color": "#080b14",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
