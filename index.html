@@ -1,1 +1,107 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1c">
+<title>TowerEngland AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1c;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #26334a}
+.logo{font-size:23px;font-weight:bold}
+.logo span,h1 span{color:#5596ff}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:18px}
+main{max-width:1050px;margin:auto;padding:45px 20px}
+.hero{text-align:center;padding:30px 0}
+.tag{color:#65a2ff;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,8vw,62px);margin:18px 0}
+.subtitle{color:#a9b7cd;line-height:1.7}
+.search{max-width:580px;margin:25px auto;display:flex;background:#14223a;border:1px solid #304563;border-radius:12px;padding:5px}
+input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:14px;font-size:15px}
+button{cursor:pointer}
+.search button{background:#438bff;color:white;border:0;border-radius:8px;padding:0 18px}
+h2{margin:35px 0 18px}
+.categories{display:flex;gap:9px;flex-wrap:wrap}
+.filter{background:#14233d;color:#dbeafe;border:1px solid #304563;border-radius:25px;padding:10px 15px}
+.filter.active{background:#2868c9}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.tool{background:#111d31;border:1px solid #263954;border-radius:14px;padding:20px}
+.tool:hover{border-color:#5596ff}
+.tool-icon{font-size:28px}
+.tool p{color:#a9b7cd;font-size:14px;line-height:1.5}
+.status{color:#51d5a1;font-size:12px}
+footer{text-align:center;padding:30px;color:#8292aa;border-top:1px solid #26334a}
+@media(max-width:500px){header{padding:17px 5%}nav a{margin-left:9px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TowerEngland<span> AI</span></div>
+<nav><a href="#explore">Explore</a><a href="#about">About</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="tag">YOUR AI DISCOVERY PLATFORM</div>
+<h1>Discover more.<br><span>Create anything.</span></h1>
+<p class="subtitle">Explore useful AI tools for creativity, productivity and learning.<br>Everything in one destination.</p>
+<div class="search">
+<input id="search" placeholder="Search AI tools..." aria-label="Search AI tools">
+<button id="searchBtn">Search</button>
+</div>
+</section>
+<section id="explore">
+<h2>Explore categories</h2>
+<div class="categories">
+<button class="filter active" data-category="All">All tools</button>
+<button class="filter" data-category="Images">Images</button>
+<button class="filter" data-category="Videos">Videos</button>
+<button class="filter" data-category="Voice">Voice</button>
+<button class="filter" data-category="Writing">Writing</button>
+<button class="filter" data-category="Study">Study</button>
+</div>
+<h2>Discover AI tools</h2>
+<div class="tools" id="tools">
+<article class="tool" data-category="Images"><div class="tool-icon">🎨</div><h3>AI Image Tools</h3><p>Discover AI image creation and editing services.</p><span class="status">Free plans vary</span></article>
+<article class="tool" data-category="Videos"><div class="tool-icon">🎬</div><h3>AI Video Tools</h3><p>Explore AI video generation and animation.</p><span class="status">Free plans vary</span></article>
+<article class="tool" data-category="Voice"><div class="tool-icon">🎙️</div><h3>AI Voice Tools</h3><p>Discover text-to-speech and voice services.</p><span class="status">Free plans vary</span></article>
+<article class="tool" data-category="Videos"><div class="tool-icon">🗣️</div><h3>Lip-sync Tools</h3><p>Explore talking-photo and lip-sync services.</p><span class="status">Free plans vary</span></article>
+<article class="tool" data-category="Writing"><div class="tool-icon">✍️</div><h3>AI Writing Tools</h3><p>Explore writing and productivity assistants.</p><span class="status">Free plans vary</span></article>
+<article class="tool" data-category="Study"><div class="tool-icon">📚</div><h3>AI Study Tools</h3><p>Discover tools for learning and revision.</p><span class="status">Free plans vary</span></article>
+</div>
+<p id="empty" hidden>No matching tools found.</p>
+</section>
+<section id="about">
+<h2>About TowerEngland AI</h2>
+<p class="subtitle">Our mission is to make discovering useful AI tools simpler and more accessible to everyone.</p>
+</section>
+</main>
+<footer>© 2026 TowerEngland AI. Built for everyone.</footer>
+<script>
+let category="All";
+const cards=[...document.querySelectorAll(".tool")];
+const search=document.getElementById("search");
+function filter(){
+let count=0;
+cards.forEach(card=>{
+let show=(category==="All"||card.dataset.category===category)&&card.innerText.toLowerCase().includes(search.value.toLowerCase());
+card.hidden=!show;
+if(show)count++;
+});
+document.getElementById("empty").hidden=count>0;
+}
+document.querySelectorAll(".filter").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelector(".filter.active").classList.remove("active");
+btn.classList.add("active");
+category=btn.dataset.category;
+filter();
+});
+});
+search.addEventListener("input",filter);
+document.getElementById("searchBtn").addEventListener("click",filter);
+</script>
+</body>
+</html>
+
